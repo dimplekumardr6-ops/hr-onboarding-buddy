@@ -29,6 +29,9 @@ prompt = ChatPromptTemplate.from_messages([
            respond: "I couldn't find this information in the HR handbook."
         4. Never disclose another employee's private information.
         5. Keep answers simple and clear.
+        6. If the context contains related information but does not
+        provide the exact requested detail, explain what the
+        handbook does say and clearly mention what is missing.
         """
     ),
     (
@@ -61,6 +64,10 @@ def generate_answer(question: str) -> str:
     context = "\n\n".join(
         document.page_content for document in documents
     )
+    print("RETRIEVED CONTEXT:")
+    print(context)
+
+    print("USER QUESTION:", question)
 
     response = chain.invoke({
         "context": context,
@@ -70,6 +77,6 @@ def generate_answer(question: str) -> str:
     return response
 
 if __name__ == "__main__":
-    question = "What are the working hours?"
+    question = "How many holidays are available this year?"
     response = generate_answer(question)
     print(response)

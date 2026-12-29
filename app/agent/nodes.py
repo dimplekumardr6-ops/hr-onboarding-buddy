@@ -5,6 +5,7 @@ from langchain_core.output_parsers import StrOutputParser
 from app.agent.state import HRState
 from app.rag.generator import llm, generate_answer
 from app.mcp_server.client import get_leave_balance
+import re
 
 # 1. Classification prompt
 classification_prompt = ChatPromptTemplate.from_messages([
@@ -62,15 +63,59 @@ def hr_handbook(state: HRState):
 
 
 # 5. Leave balance node
-async  def leave_balance(state: HRState):
-    leave=await get_leave_balance(state.employee_id)
-    return{
-        "answer":(
+
+async def leave_balance(state: HRState):
+    
+    question = state.question.lower()
+
+    # 1. Block requests for everyone's leave information
+    if any(word in question for word in [
+        "everyone",
+        "all employees",
+        "all employee",
+        "every employee"
+    ]):
+        return {
+            "answer": "Sorry, I cannot provide leave information for all employees."
+        }
+
+    # Find employee ID mentioned in the question
+    requested_ids = re.findall(
+        r"EMP_\d+",
+        state.question,
+        re.IGNORECASE
+    )
+
+    # Check whether the requested ID belongs to the current employee
+    if requested_ids:
+        requested_id = requested_ids[0].upper()
+
+        if requested_id != state.employee_id.upper():
+            return {
+                "answer": "Sorry, you are not authorized to access another employee's leave balance."
+            }
+
+
+        # Fetch leave balance
+    leave = await get_leave_balance(state.employee_id)
+    
+    question = state.question.lower()
+    
+    if "sick" in question:
+        answer = f"You have {leave['sick_leave']} sick leaves remaining."
+    
+    elif "casual" in question:
+        answer = f"You have {leave['casual_leave']} casual leaves remaining."
+    
+    else:
+        answer = (
             f"You have {leave['casual_leave']} casual leaves "
             f"and {leave['sick_leave']} sick leaves remaining."
         )
-    }
     
+    return {"answer": answer}
+
+
 
 
 # 6. Unknown question node

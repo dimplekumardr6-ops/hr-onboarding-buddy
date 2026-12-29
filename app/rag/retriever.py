@@ -33,7 +33,7 @@ def retrieve_documents(question: str, k: int = 3):
 
 if __name__ == "__main__":
 
-    question = "How many casual leaves do employees receive?"
+    question = "How many holidays are available this year?"
 
     results = retrieve_documents(question)
 

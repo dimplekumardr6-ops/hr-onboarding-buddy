@@ -1,14 +1,4 @@
-from mcp.server.fastmcp import FastMCP
 
-mcp=FastMCP("HR Leave Management Server")
-
-# Mock employee leave data
-EMPLOYEE_LEAVE_DATA = {
-    "EMP_81": {
-        "casual_leave": 8,
-        "sick_leave": 5
-    }
-}
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("HR Leave Management Server")
@@ -25,9 +15,18 @@ EMPLOYEE_LEAVE_DATA = {
 
 
 # Create an MCP tool
+
 @mcp.tool()
 def get_leave_balance(employee_id: str) -> dict:
-    """Get an employee's available leave balance."""
+    """Get the authenticated employee's leave balance."""
+
+    # Demo identity; replace with trusted backend identity later.
+    authenticated_employee_id = "EMP_81"
+
+    if employee_id != authenticated_employee_id:
+        return {
+            "error": "Access denied. You cannot view another employee's leave balance."
+        }
 
     if employee_id not in EMPLOYEE_LEAVE_DATA:
         return {"error": "Employee not found"}
@@ -36,6 +35,7 @@ def get_leave_balance(employee_id: str) -> dict:
         "employee_id": employee_id,
         **EMPLOYEE_LEAVE_DATA[employee_id]
     }
+
 
 
 if __name__ == "__main__":
