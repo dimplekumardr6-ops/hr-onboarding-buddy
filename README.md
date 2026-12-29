@@ -247,5 +247,6 @@ This project was collaboratively developed by:
 5. **Lakshmi PH** – [GitHub](https://github.com/Lakshmiph12)
 6. **Simran Nadaf** – [GitHub](https://github.com/SimranNadaf2608)
 7. **Uday Holikatti** – [GitHub](https://github.com/udayholikatti)
+8. **Siva Gopal Jayavarapu** - [GitHub](https://github.com/jsgsampath/)
 
 We collaborated on the design, development, and implementation of HR Onboarding Buddy.
