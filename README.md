@@ -110,28 +110,42 @@ flowchart TD
 ## 📁 Project Structure
 
 ```text
+
+## 📁 Project Structure
+
+```text
 hr-onboarding-buddy/
 │
 ├── app/
+│   │
 │   ├── agent/
-│   │   └── nodes.py
+│   │   ├── graph.py
+│   │   ├── nodes.py
+│   │   └── state.py
+│   │
 │   ├── mcp_server/
-│   │   └── server.py
+│   │   ├── server.py
+│   │   └── client.py
+│   │
 │   ├── rag/
 │   │   ├── embeddings.py
 │   │   ├── generator.py
 │   │   ├── retriever.py
 │   │   └── ingest.py
+│   │
 │   └── main.py
 │
 ├── frontend/
 │   └── app.py
+│
 ├── data/
 │   └── documents/
+│
 ├── requirements.txt
 ├── .env
 └── README.md
 ```
+
 
 ## ⚙️ Installation and Setup
 
