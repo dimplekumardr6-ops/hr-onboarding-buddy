@@ -1,0 +1,12 @@
+IT SETUP GUIDE
+
+New employees must complete the following IT setup steps:
+
+1. Collect the assigned company laptop.
+2. Set up the company email account.
+3. Configure the required development tools.
+4. Set up multi-factor authentication.
+5. Connect to the company network.
+6. Contact IT support if any setup issue occurs.
+
+Employees must not share their login credentials.
