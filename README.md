@@ -1,10 +1,8 @@
-
 # HR Onboarding Buddy 🤖
 
 An AI-powered HR assistant that helps employees get answers to HR-related questions, understand company policies, and check their leave balances.
 
 The project combines Retrieval-Augmented Generation (RAG), LangGraph, and Model Context Protocol (MCP) to provide context-aware HR assistance.
-
 
 ## 🚀 Features
 
@@ -16,21 +14,19 @@ The project combines Retrieval-Augmented Generation (RAG), LangGraph, and Model 
 - Basic employee access checks.
 - Streamlit-based interactive chatbot.
 
-
 ## 🛠️ Technology Stack
 
-| Component | Technology |
-|---|---|
-| Frontend | Streamlit |
-| Backend | FastAPI |
-| Agent Orchestration | LangGraph |
-| LLM | Groq - openai/gpt-oss-120b |
-| RAG Framework | LangChain |
-| Vector Database | ChromaDB |
-| Embeddings | Hugging Face |
-| Tool Integration | MCP |
-| Language | Python |
-
+| Component           | Technology                |
+| ------------------- | ------------------------- |
+| Frontend            | Streamlit                 |
+| Backend             | FastAPI                   |
+| Agent Orchestration | LangGraph                 |
+| LLM                 | Groq - openai/gpt-oss-20b |
+| RAG Framework       | LangChain                 |
+| Vector Database     | ChromaDB                  |
+| Embeddings          | Hugging Face              |
+| Tool Integration    | MCP                       |
+| Language            | Python                    |
 
 ## 🏗️ System Architecture
 
@@ -110,10 +106,6 @@ flowchart TD
 ## 📁 Project Structure
 
 ```text
-
-## 📁 Project Structure
-
-```text
 hr-onboarding-buddy/
 │
 ├── app/
@@ -145,7 +137,6 @@ hr-onboarding-buddy/
 ├── .env
 └── README.md
 ```
-
 
 ## ⚙️ Installation and Setup
 
@@ -180,7 +171,7 @@ Create a `.env` file in the project root:
 
 ```env
 GROQ_API_KEY=your_groq_api_key
-GROQ_MODEL_NAME=llama-3.3-70b-versatile
+GROQ_MODEL_NAME=openai/gpt-oss-20b,
 ```
 
 ### 6. Ingest HR documents
@@ -206,6 +197,7 @@ streamlit run frontend/app.py
 ## 💬 Example Questions
 
 ### HR Handbook Questions
+
 - What are the working hours?
 - What is the company's leave policy?
 - What are the company holidays?
@@ -217,7 +209,6 @@ streamlit run frontend/app.py
 - How many casual leaves do I have?
 - How many sick leaves do I have?
 - Show my complete leave balance.
-
 
 ## 🔐 Security and Limitations
 
@@ -234,8 +225,6 @@ streamlit run frontend/app.py
 - Improve security and audit logging.
 - Deploy the application to a cloud platform.
 
-
-
 ## 👥 Contributors
 
 This project was collaboratively developed by:
@@ -247,6 +236,5 @@ This project was collaboratively developed by:
 5. **Lakshmi PH** – [GitHub](https://github.com/Lakshmiph12)
 6. **Simran Nadaf** – [GitHub](https://github.com/SimranNadaf2608)
 7. **Uday Holikatti** – [GitHub](https://github.com/udayholikatti)
-8. **Siva Gopal Jayavarapu** - [GitHub](https://github.com/jsgsampath/)
-
-We collaborated on the design, development, and implementation of HR Onboarding Buddy.
+8. **Siva Gopal Sampath Jayavarapu** – [GitHub](https://github.com/jsgsampath)
+   We collaborated on the design, development, and implementation of HR Onboarding Buddy.
